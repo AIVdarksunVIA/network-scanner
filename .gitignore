@@ -1,0 +1,9 @@
+backend/__pycache__/
+*.py[cod]
+backend/venv
+.env/
+.idea/
+.vscode/
+*.log
+backend/scan/__init__.py
+

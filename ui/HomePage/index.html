@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="home-container">
+
+    <button class="menu-button" id="menuButton">
+        ☰
+    </button>
+
+    <div class="dropdown-menu" id="dropdownMenu" style="display:none;">
+        <button class="dropdown-item" id="singleIpScan">
+            Single IP Scan
+        </button>
+    </div>
+
+
+    <header class="home-header">
+        <h1>Scanner</h1>
+    </header>
+
+
+    <form class="scan-form" id="scanForm">
+
+        <input
+            type="text"
+            id="targetInput"
+            class="scan-input"
+            autocomplete="off"
+        >
+
+        <button 
+            type="submit"
+            class="scan-button"
+            id="scanButton"
+        >
+            SCAN
+        </button>
+
+    </form>
+
+    <div 
+        class="error-message" 
+        id="errorMessage"
+        style="color:red;"
+    ></div>
+
+
+    <div class="results-container">
+
+        <table class="devices-table">
+
+            <thead>
+                <tr>
+                    <th>IP ADDRESS</th>
+                    <th>MAC ADDRESS</th>
+                </tr>
+            </thead>
+
+            <tbody id="devicesTable">
+
+                <tr>
+                    <td colspan="2" class="empty-state">
+                        READY TO SCAN...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+</div>
+
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

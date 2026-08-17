@@ -1,0 +1,901 @@
+/* ==========================================================================
+   1. ROOT VARIABLES & GLOBAL STYLES
+   ========================================================================== */
+
+:root {
+  --bg-main: #0b0914;
+  --bg-panel: #141122;
+  --border: #28203d;
+  --accent: #ff2a85;
+  --accent-secondary: #00f0ff;
+  --text-main: #e2f1ff;
+  --text-muted: #6b5c82;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Courier New", Courier, monospace;
+}
+
+p {
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ==========================================================================
+   2. LAYOUT & NAVIGATION CONTAINERS
+   ========================================================================== */
+
+.home-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Header Component */
+.home-header h1 {
+  color: var(--accent);
+  letter-spacing: 4px;
+  font-weight: normal;
+  margin-bottom: 45px;
+  text-align: center;
+}
+
+/* Fixed Navigation Menu */
+.menu-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 46px;
+  height: 46px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.25s;
+  z-index: 1000;
+}
+
+.menu-button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 42, 133, 0.35);
+}
+
+.dropdown-menu {
+  position: fixed;
+  top: 72px;
+  left: 20px;
+  width: 220px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 8px;
+  z-index: 999;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+}
+
+.dropdown-item {
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 42, 133, 0.12);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   3. FORM & SCAN CONTROLS
+   ========================================================================== */
+
+.scan-form {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.scan-input {
+  flex: 1;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 13px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: 0.25s;
+}
+
+.scan-input::placeholder {
+  color: var(--text-muted);
+}
+
+.scan-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 42, 133, 0.15);
+}
+
+.scan-button {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 13px 30px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: 0.25s;
+}
+
+.scan-button:hover:not(:disabled) {
+  background: rgba(255, 42, 133, 0.08);
+  box-shadow:
+    0 0 12px rgba(255, 42, 133, 0.3),
+    0 0 25px rgba(255, 42, 133, 0.15);
+}
+
+.scan-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.scan-button:disabled {
+  border-color: var(--border);
+  color: #5a4b6e;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   4. UI STATES (ERROR, EMPTY, LOADING)
+   ========================================================================== */
+
+.error-message {
+  width: 100%;
+  max-width: 520px;
+  color: #ff6161;
+  margin-bottom: 18px;
+  text-align: left;
+  min-height: 18px;
+}
+
+.empty-state,
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 220px;
+  color: var(--text-muted);
+  font-style: italic;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.empty-result {
+  padding: 25px;
+  text-align: center;
+  color: #6b7280;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   5. DEVICE HEADER & STATUS
+   ========================================================================== */
+
+.device-info {
+  width: 100%;
+  color: #e5e7eb;
+}
+
+.device-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  margin-bottom: 20px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 14px;
+}
+
+.device-header h2 {
+  margin: 0;
+  font-size: 24px;
+  color: #f9fafb;
+}
+
+.device-subtitle {
+  margin-top: 6px;
+  color: #9ca3af;
+  font-family: monospace;
+}
+
+.device-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.device-status.online {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.device-status.offline {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ==========================================================================
+   6. SECTION LAYOUTS & HEADINGS
+   ========================================================================== */
+
+.section {
+  position: relative;
+  margin-bottom: 32px;
+  padding-bottom: 28px;
+}
+
+.section:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #374151 15%,
+    #374151 85%,
+    transparent 100%
+  );
+}
+
+.section h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: #f9fafb;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.section h3::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  background: #3b82f6;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(59, 130, 246, 0.45);
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.section-title-row h3 {
+  margin: 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.section-description {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.section-count {
+  padding: 5px 10px;
+  border: 1px solid #263244;
+  border-radius: 6px;
+  background: #111827;
+  color: #9ca3af;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.section:has(.ports-table-wrapper) {
+  padding-top: 4px;
+}
+
+.section:has(.ports-table-wrapper)::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #2563eb 20%,
+    #374151 50%,
+    #2563eb 80%,
+    transparent
+  );
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.12);
+}
+
+/* ==========================================================================
+   7. INFORMATION GRIDS & CARDS
+   ========================================================================== */
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+}
+
+.info-label {
+  color: #6b7280;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.info-value {
+  color: #e5e7eb;
+  font-size: 14px;
+  word-break: break-word;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.badge-success {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.badge-danger {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* Operating System Card */
+.os-card {
+  padding: 18px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+}
+
+.os-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f9fafb;
+}
+
+.os-confidence {
+  margin-top: 8px;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.os-confidence strong {
+  color: #60a5fa;
+}
+
+.confidence-bar {
+  height: 6px;
+  margin-top: 12px;
+  overflow: hidden;
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  border-radius: 10px;
+}
+
+/* ==========================================================================
+   8. PORTS COMPONENT (TABLE & CARD VIEWS)
+   ========================================================================== */
+
+.ports-section {
+  margin-top: 10px;
+}
+
+.ports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Port Table View */
+.ports-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+}
+
+.ports-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: separate;
+  border-spacing: 20px 0;
+}
+
+.ports-table th {
+  padding: 12px;
+  text-align: left;
+  color: #6b7280;
+  background: #0f172a;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.ports-table td {
+  padding: 13px 12px;
+  border-top: 1px solid #1f2937;
+  color: #d1d5db;
+  font-size: 13px;
+  vertical-align: top;
+}
+
+.ports-table tbody tr:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Port Card View */
+.port-card {
+  overflow: hidden;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.15s ease;
+}
+
+.port-card + .port-card {
+  position: relative;
+}
+
+.port-card:hover {
+  background: #131d2d;
+  border-color: #334155;
+  transform: translateY(-1px);
+}
+
+.port-main {
+  display: grid;
+  grid-template-columns:
+    120px
+    110px
+    minmax(140px, 1fr)
+    minmax(180px, 1.5fr);
+  align-items: center;
+  min-height: 64px;
+  padding: 12px 16px;
+  gap: 16px;
+}
+
+.port-number {
+  display: flex;
+  align-items: baseline;
+  font-family: monospace;
+  white-space: nowrap;
+}
+
+.port-value {
+  color: #f9fafb;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.port-protocol {
+  margin-left: 2px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.port-service,
+.port-product {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.field-label {
+  color: #64748b;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.service-name {
+  color: #60a5fa;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.product-version {
+  margin-left: 7px;
+  color: #94a3b8;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.empty-value {
+  color: #475569;
+  font-size: 16px;
+}
+
+/* Consolidated Port State Badges */
+.port-state-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.port-state {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.port-state.open {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.port-state.filtered {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.port-state.closed {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.port-state.unknown {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, 0.1);
+}
+
+/* Port Extra Details Section */
+.port-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  padding: 9px 16px 11px;
+  border-top: 1px solid #1f2937;
+  background: #0f172a;
+}
+
+.port-detail {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 24px;
+  max-width: 100%;
+}
+
+.port-detail span {
+  color: #64748b;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.port-detail strong {
+  color: #9ca3af;
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.port-detail.port-cpe {
+  flex-basis: 100%;
+  margin-top: 7px;
+}
+
+.port-cpe strong,
+.cpe {
+  color: #64748b !important;
+  font-family: monospace;
+  font-size: 11px !important;
+  max-width: 220px;
+  word-break: break-all;
+}
+
+/* ==========================================================================
+   9. HTTP & SSL SERVICES
+   ========================================================================== */
+
+/* HTTP Grid */
+.http-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.http-card {
+  padding: 16px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+}
+
+.http-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.http-port {
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+.http-status {
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.http-status.success {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+}
+
+.http-status.warning {
+  color: #fbbf24;
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.http-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.http-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.http-details span {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.http-details strong {
+  color: #d1d5db;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+/* SSL Grid */
+.ssl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.ssl-card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ssl-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #0f172a;
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+.ssl-header span {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.ssl-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.ssl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ssl-field span {
+  color: #6b7280;
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.ssl-field strong {
+  color: #d1d5db;
+  font-size: 12px;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+@media (max-width: 850px) {
+  .port-main {
+    grid-template-columns: 100px 100px 1fr;
+    gap: 12px;
+  }
+
+  .port-product {
+    grid-column: 3;
+  }
+}
+
+@media (max-width: 700px) {
+  .home-container {
+    padding: 80px 15px 30px;
+  }
+
+  .scan-form {
+    flex-direction: column;
+  }
+
+  .scan-button {
+    width: 100%;
+  }
+
+  .info-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .info-row span:last-child {
+    text-align: left;
+  }
+
+  .device-card {
+    padding: 20px;
+  }
+
+  .device-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .port-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .port-number {
+    grid-column: 1;
+  }
+
+  .port-state-wrapper {
+    grid-column: 2;
+    justify-content: flex-end;
+  }
+
+  .port-service {
+    grid-column: 1;
+  }
+
+  .port-product {
+    grid-column: 2;
+  }
+
+  .port-detail {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 5px;
+  }
+}

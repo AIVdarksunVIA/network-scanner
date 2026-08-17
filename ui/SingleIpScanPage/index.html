@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="home-container">
+
+    <button class="menu-button" id="menuButton">
+        ☰
+    </button>
+
+    <div class="dropdown-menu" id="dropdownMenu" style="display:none;">
+        <button class="dropdown-item" id="backToScanner">
+            Network Scanner
+        </button>
+    </div>
+
+    <header class="home-header">
+        <h1>DEVICE SCANNER</h1>
+    </header>
+
+    <form class="scan-form" id="scanForm">
+
+        <input
+            type="text"
+            id="targetInput"
+            class="scan-input"
+            placeholder="IP address..."
+            autocomplete="off"
+        >
+
+        <button
+            type="submit"
+            class="scan-button"
+            id="scanButton"
+        >
+            SCAN
+        </button>
+
+    </form>
+
+    <div
+        class="error-message"
+        id="errorMessage"
+        style="color:red;"
+    ></div>
+
+    <div
+        id="deviceContainer"
+        class="device-card"
+    >
+
+        <div class="empty-state">
+            READY TO SCAN...
+        </div>
+
+    </div>
+
+</div>
+
+<script type="module" src="device.js"></script>
+
+</body>
+</html>
+
